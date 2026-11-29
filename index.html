@@ -6,20 +6,22 @@
 :root{--ink:#153b3b;--teal:#167d70;--muted:#718580;--line:#e3eeea;--pale:#eff8f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fbfdfc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}.top{padding:17px 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{font-size:22px;font-weight:800}.brand b{color:var(--teal)}nav{display:flex;gap:22px;font-size:13px;color:#59716d}
-.hero{padding:64px 9%;background:linear-gradient(110deg,#fbfdfc,#eff8f4)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--teal);font-weight:bold}
-h1{font-size:clamp(38px,6vw,62px);letter-spacing:-2px;margin:16px 0}.hero p,.intro{color:var(--muted);line-height:1.7;max-width:680px}
-.section{padding:55px 9%}h2{font-size:30px;margin:12px 0}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+.brand{font-size:22px;font-weight:800}.brand b{color:var(--teal)}nav{display:flex;gap:22px;font-size:13px;color:#59716d;font-weight:600}
+.hero{padding:64px 9%;background:linear-gradient(110deg,#fbfdfc,#eff8f4)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--teal);font-weight:800}
+h1{font-size:clamp(38px,6vw,62px);letter-spacing:-2px;margin:16px 0;font-weight:800}h2{font-size:30px;margin:12px 0;font-weight:800;line-height:1.25}
+.hero p,.intro{color:var(--muted);line-height:1.8;max-width:680px;font-weight:500}
+.section{padding:55px 9%}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
 .subject{display:flex;align-items:center;gap:15px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;color:var(--ink);cursor:pointer;min-width:0}
-.subject.active{border-color:#b8dcd0;box-shadow:0 7px 22px #28594a0d}.subject strong{display:block;font-size:16px}.subject small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:6px}
+.subject.active{border-color:#b8dcd0;box-shadow:0 7px 22px #28594a0d}.subject strong{display:block;font-size:16px;font-weight:800}.subject small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px;font-weight:500}
 .icon{font-size:25px;background:#e5f5ef;width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:11px}
-.tag{font-size:9px;color:var(--teal);margin-left:auto;white-space:nowrap}
+.tag{font-size:9px;color:var(--teal);margin-left:auto;white-space:nowrap;font-weight:800}
 #pediatrics{display:none;background:#f1f8f5;border-top:1px solid var(--line)}.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.topic{background:white;border:1px solid var(--line);border-radius:10px;padding:16px}.topic summary{cursor:pointer;font-weight:bold;font-size:15px;color:var(--ink)}
-.slide{border-top:1px solid var(--line);padding:13px 0;white-space:pre-wrap;font-size:13px;line-height:1.65;color:#405b55}
-.slide b{display:block;color:var(--teal);font-size:11px;margin-bottom:7px}
-.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:9px;padding:13px 15px;color:#725a24;font-size:12px;line-height:1.6;margin-top:18px}
-footer{padding:25px 9%;border-top:1px solid var(--line);color:#879b95;font-size:11px;display:flex;justify-content:space-between}
+.topic{background:white;border:1px solid var(--line);border-radius:10px;padding:16px}.topic summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--ink);line-height:1.5}
+.slide{border-top:1px solid var(--line);padding:15px 0;font-size:14px;line-height:1.8;color:#405b55;font-weight:500;white-space:normal}
+.slide b{display:block;color:var(--teal);font-size:12px;font-weight:800;margin-bottom:9px;letter-spacing:.4px}
+.slide p{margin:0 0 10px}.slide ul,.slide ol{margin:4px 0 12px;padding-left:24px}.slide li{padding:2px 0 3px 3px;line-height:1.75}.slide li::marker{color:var(--teal);font-weight:800}
+.notice{background:#fff8e8;border:1px solid #f0dfb7;border-radius:9px;padding:13px 15px;color:#725a24;font-size:12px;line-height:1.7;margin-top:18px;font-weight:500}
+footer{padding:25px 9%;border-top:1px solid var(--line);color:#879b95;font-size:11px;display:flex;justify-content:space-between;font-weight:500}
 @media(max-width:650px){.top{padding:15px 6%}nav{gap:12px;font-size:11px}.hero,.section{padding:45px 6%}.subjects,.topic-grid{grid-template-columns:1fr}.subject{padding:15px}.tag{font-size:8px}}
 </style></head><body>
 <header class="top"><a class="brand" href="#">✚ Medi<b>Learn</b></a><nav><a href="#subjects">Subjects</a><a href="#about">About</a></nav></header>
@@ -40,8 +42,24 @@ const lectures = [{"title": "Pneumonia", "slides": [{"n": 1, "text": "CMT05103: 
 function openPediatrics(){document.getElementById('pediatrics').style.display='block';document.getElementById('pediatrics').scrollIntoView({behavior:'smooth'});}
 function comingSoon(){alert('Learning materials for this subject will be added soon.');}
 document.getElementById('topics').innerHTML=lectures.map((lecture,i)=>`
-<details class="topic"><summary>${lecture.title} <span style="color:#829891;font-weight:normal">· ${lecture.slides.length} slides</span></summary>
-${lecture.slides.map(slide=>`<div class="slide"><b>SLIDE ${slide.n}</b>${escapeText(slide.text)}</div>`).join('')}
+<details class="topic"><summary>${escapeText(lecture.title)} <span style="color:#829891;font-weight:600">· ${lecture.slides.length} slides</span></summary>
+${lecture.slides.map(slide=>`<div class="slide"><b>SLIDE ${slide.n}</b>${formatSlide(slide.text)}</div>`).join('')}
 </details>`).join('');
 function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");}
+function formatSlide(text){
+  const blocks=text.replace(/\r/g,'').split(/\n\s*\n/);
+  return blocks.map(block=>{
+    const lines=block.split('\n').map(line=>line.trim()).filter(Boolean);
+    if(!lines.length) return '';
+    const numbered=lines.length>1 && lines.every(line=>/^\d+[.)]\s+/.test(line));
+    const marked=lines.length>1 && lines.every(line=>/^[-•▪■]\s*/.test(line));
+    const likelyList=lines.length>1 && lines.every(line=>line.length<150) &&
+      (numbered || marked || (lines.length>=3 && lines.every(line=>!/[.!?]$/.test(line))));
+    if(likelyList){
+      const tag=numbered?'ol':'ul';
+      return `<${tag}>${lines.map(line=>`<li>${escapeText(line.replace(/^\d+[.)]\s+|^[-•▪■]\s*/,''))}</li>`).join('')}</${tag}>`;
+    }
+    return `<p>${lines.map(escapeText).join('<br>')}</p>`;
+  }).join('');
+}
 </script></body></html>
